@@ -17,3 +17,14 @@ class Library:
         for item in self._items:
             lines.append(f"- {item.describe()}, {item.loan_days()} days")
         return "\n".join(lines)
+
+    def __len__(self):
+        return len(self._items)
+
+    def __contains__(self, item):
+        if isinstance(item, str):
+            return any(i.title == item for i in self._items)
+        return item in self._items
+
+    def __iter__(self):
+        return iter(self._items)
